@@ -1,0 +1,70 @@
+/**
+ * Boss phrases. Tiers 1-3 are plain lowercase, tiers 4-5 add capitals and
+ * punctuation. Matching is case-insensitive so Shift is never required.
+ */
+import type { Tier } from "./words";
+
+export const SENTENCES: Record<Tier, string[]> = {
+  1: [
+    "the cat sat down",
+    "run fast and jump high",
+    "i like red apples",
+    "open the big door",
+    "stars shine at night",
+    "a dog can run fast",
+    "the sun is hot today",
+    "we play a fun game",
+    "keep calm and type on",
+    "fire burns the old tree",
+    "my hat is in the box",
+    "go home and rest now",
+  ],
+  2: [
+    "the quick brown fox jumps over",
+    "typing fast takes real practice",
+    "a wise owl watches the forest",
+    "never give up on your dreams",
+    "the rocket leaves the planet",
+    "every storm runs out of rain",
+    "silver rivers flow to the sea",
+    "build something people will love",
+    "the knight guards the castle gate",
+    "a small spark can start a fire",
+  ],
+  3: [
+    "the quick brown fox jumps over the lazy dog",
+    "practice makes your fingers fly across keys",
+    "a calm sea never made a skilled sailor",
+    "the monster hides beneath the old wooden bridge",
+    "speed comes from accuracy and steady rhythm",
+    "courage is not the absence of fear at all",
+    "keyboard warriors defend the digital kingdom",
+    "the lantern flickers in the whispering tunnel",
+    "every legend begins with a single keystroke",
+    "the dragon sleeps beneath the frozen mountain",
+  ],
+  4: [
+    "Sphinx of black quartz, judge my vow.",
+    "Pack my box with five dozen liquor jugs.",
+    "The five boxing wizards jump quickly.",
+    "How vexingly quick daft zebras jump!",
+    "Bright vixens jump; dozy fowl quack.",
+    "Amazingly few discotheques provide jukeboxes.",
+    "A journey of a thousand miles begins with one step.",
+    "Fortune favors the bold, but accuracy wins the war.",
+    "Silence the alarms; the vault opens at midnight.",
+    "Waltz, bad nymph, for quick jigs vex.",
+  ],
+  5: [
+    "The undefeated champion typed extraordinary without a single error.",
+    "Whenever the storm arrives, steady hands outlast frantic ones; breathe, then type.",
+    "Crazy Fredrick bought many very exquisite opal jewels.",
+    "We promptly judged antique ivory buckles for the next prize.",
+    "Jaded zombies acted quaintly but kept driving their oxen forward.",
+    "The job requires extra pluck and zeal from every young wage earner.",
+    "Precision, rhythm, and focus: three habits of every legendary typist.",
+    "At 3 a.m., the server crashed; only fast fingers could restore order.",
+    "Quick wafting zephyrs vex bold Jim, but he keeps typing anyway.",
+    "Few black taxis drive up major roads on quiet hazy nights.",
+  ],
+};

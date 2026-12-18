@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* Theme colours are CSS variables (set by applyTheme) so every theme re-skins
+   the whole UI, and the canvas reads the same palette. */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg2: var(--c-bg2);
+  --color-panel: var(--c-panel);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent2: var(--c-accent2);
+  --color-danger: var(--c-danger);
+  --color-good: var(--c-good);
+  --color-gold: var(--c-gold);
+  --color-ice: var(--c-ice);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+  --c-bg: #0b0d1a;
+  --c-bg2: #12152b;
+  --c-panel: #181c38;
+  --c-line: #2a2f5a;
+  --c-ink: #e8eaff;
+  --c-muted: #8a90c0;
+  --c-accent: #22e6c7;
+  --c-accent2: #ff4fa3;
+  --c-danger: #ff3b5c;
+  --c-good: #5dff8f;
+  --c-gold: #ffd23f;
+  --c-ice: #6cc8ff;
+  --app-h: 100dvh;
+  --app-top: 0px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Fixed advertisement slots: reserved size, never overlap the game ---- */
+.ad-slot {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 50px;
+  overflow: hidden;
+  flex: none;
+}
+@media (min-width: 768px) and (min-height: 720px) {
+  .ad-slot {
+    max-width: 728px;
+    height: 90px;
+  }
+}
+
+/* ---- Animations ---- */
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.animate-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.animate-shake {
+  animation: shake-x 0.18s linear;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-pop {
+  animation: pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes slide-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out both;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--c-accent) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--c-accent) 0%, transparent);
+  }
+}
+.animate-glow {
+  animation: glow-pulse 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink,
+  .animate-shake,
+  .animate-pop,
+  .animate-slide-down,
+  .animate-glow {
+    animation: none;
+  }
+}
+
+/* Nicer scrollbars inside panels */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}

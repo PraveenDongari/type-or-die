@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b0d1a"/>
+  <rect x="6" y="40" width="52" height="18" rx="6" fill="#ff3b5c" opacity=".35"/>
+  <text x="32" y="36" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="900" font-size="26" fill="#22e6c7">T</text>
+  <text x="32" y="55" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="900" font-size="15" fill="#ff3b5c">DIE</text>
+</svg>
